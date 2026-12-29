@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: mobility
+      POSTGRES_USER: mobility_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a URL-safe local database password}
+      MOBILITY_READER_PASSWORD: ${MOBILITY_READER_PASSWORD:?Set a separate URL-safe reader password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/init-reader.sh:/docker-entrypoint-initdb.d/init-reader.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mobility_owner -d mobility"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://mobility_owner:${POSTGRES_PASSWORD}@db:5432/mobility
+    volumes:
+      - ./data:/app/data:ro
+      - ./results:/app/results:ro
+      - ./service:/app/service:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python","-m","service.container_migrate"]
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://mobility_reader:${MOBILITY_READER_PASSWORD}@db:5432/mobility
+    volumes:
+      - ./results:/app/results:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+volumes:
+  pgdata:
