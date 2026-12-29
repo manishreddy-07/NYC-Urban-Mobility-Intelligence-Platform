@@ -1,0 +1,233 @@
+{
+  "train_rows": 566300,
+  "validation_rows": 72000,
+  "test_rows": 129500,
+  "refit_rows": 638300,
+  "station_count": 100,
+  "feature_names": [
+    "station_code",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "weekend",
+    "lag_1",
+    "lag_2",
+    "lag_24",
+    "lag_168",
+    "mean_3",
+    "mean_24",
+    "mean_168",
+    "temperature_2m_previous_day1",
+    "precipitation_previous_day1",
+    "snowfall_previous_day1",
+    "wind_speed_10m_previous_day1"
+  ],
+  "selected_family": "hist_gradient_boosting",
+  "selected_config": {
+    "max_iter": 260,
+    "max_leaf_nodes": 127,
+    "learning_rate": 0.06
+  },
+  "validation_trials": [
+    {
+      "family": "hist_gradient_boosting",
+      "candidate": 1,
+      "config": {
+        "max_iter": 160,
+        "max_leaf_nodes": 63,
+        "learning_rate": 0.06
+      },
+      "validation": {
+        "mae": 3.4361236132422572,
+        "rmse": 5.438785408354179,
+        "wape": 0.27154744177056467,
+        "n": 72000
+      },
+      "train_seconds": 5.645441396999985
+    },
+    {
+      "family": "hist_gradient_boosting",
+      "candidate": 2,
+      "config": {
+        "max_iter": 260,
+        "max_leaf_nodes": 127,
+        "learning_rate": 0.06
+      },
+      "validation": {
+        "mae": 3.372360381200984,
+        "rmse": 5.327839167161004,
+        "wape": 0.2665084081126653,
+        "n": 72000
+      },
+      "train_seconds": 11.521203721999996
+    },
+    {
+      "family": "xgboost",
+      "candidate": 1,
+      "config": {
+        "n_estimators": 300,
+        "max_depth": 6,
+        "learning_rate": 0.07
+      },
+      "validation": {
+        "mae": 3.5147059099616236,
+        "rmse": 5.567239030292643,
+        "wape": 0.27775758553849056,
+        "n": 72000
+      },
+      "train_seconds": 4.607727444999995
+    },
+    {
+      "family": "xgboost",
+      "candidate": 2,
+      "config": {
+        "n_estimators": 420,
+        "max_depth": 8,
+        "learning_rate": 0.055
+      },
+      "validation": {
+        "mae": 3.4682910807007903,
+        "rmse": 5.501387301145255,
+        "wape": 0.2740895486560502,
+        "n": 72000
+      },
+      "train_seconds": 9.007261675999985
+    },
+    {
+      "family": "lightgbm",
+      "candidate": 1,
+      "config": {
+        "n_estimators": 300,
+        "num_leaves": 63,
+        "learning_rate": 0.07
+      },
+      "validation": {
+        "mae": 3.4226497899125388,
+        "rmse": 5.399226154797007,
+        "wape": 0.2704826424013123,
+        "n": 72000
+      },
+      "train_seconds": 8.174500630000011
+    },
+    {
+      "family": "lightgbm",
+      "candidate": 2,
+      "config": {
+        "n_estimators": 450,
+        "num_leaves": 127,
+        "learning_rate": 0.055
+      },
+      "validation": {
+        "mae": 3.3788861510449175,
+        "rmse": 5.333816936619332,
+        "wape": 0.2670241218372456,
+        "n": 72000
+      },
+      "train_seconds": 14.808409054000037
+    }
+  ],
+  "family_choices": {
+    "hist_gradient_boosting": {
+      "family": "hist_gradient_boosting",
+      "candidate": 2,
+      "config": {
+        "max_iter": 260,
+        "max_leaf_nodes": 127,
+        "learning_rate": 0.06
+      },
+      "validation": {
+        "mae": 3.372360381200984,
+        "rmse": 5.327839167161004,
+        "wape": 0.2665084081126653,
+        "n": 72000
+      },
+      "train_seconds": 11.521203721999996
+    },
+    "xgboost": {
+      "family": "xgboost",
+      "candidate": 2,
+      "config": {
+        "n_estimators": 420,
+        "max_depth": 8,
+        "learning_rate": 0.055
+      },
+      "validation": {
+        "mae": 3.4682910807007903,
+        "rmse": 5.501387301145255,
+        "wape": 0.2740895486560502,
+        "n": 72000
+      },
+      "train_seconds": 9.007261675999985
+    },
+    "lightgbm": {
+      "family": "lightgbm",
+      "candidate": 2,
+      "config": {
+        "n_estimators": 450,
+        "num_leaves": 127,
+        "learning_rate": 0.055
+      },
+      "validation": {
+        "mae": 3.3788861510449175,
+        "rmse": 5.333816936619332,
+        "wape": 0.2670241218372456,
+        "n": 72000
+      },
+      "train_seconds": 14.808409054000037
+    }
+  },
+  "holdout_scores": {
+    "last_hour": {
+      "mae": 4.836177606177606,
+      "rmse": 8.104616635647291,
+      "wape": 0.4395664169671226,
+      "n": 129500
+    },
+    "frozen_q1": {
+      "mae": 3.3263401162117843,
+      "rmse": 5.386497103224447,
+      "wape": 0.30233534116478844,
+      "n": 129500
+    },
+    "expanded_model": {
+      "mae": 3.0438268904486145,
+      "rmse": 4.816635504772136,
+      "wape": 0.276657349885909,
+      "n": 129500
+    },
+    "hist_gradient_boosting": {
+      "mae": 2.9881841974342858,
+      "rmse": 4.743051890147109,
+      "wape": 0.27159991378855247,
+      "n": 129500
+    },
+    "xgboost": {
+      "mae": 3.0517388440668474,
+      "rmse": 4.81125105791079,
+      "wape": 0.2773764775496107,
+      "n": 129500
+    },
+    "lightgbm": {
+      "mae": 2.991320462917249,
+      "rmse": 4.737874663686751,
+      "wape": 0.27188497300127507,
+      "n": 129500
+    }
+  },
+  "refit_seconds": {
+    "hist_gradient_boosting": 12.55204672299999,
+    "xgboost": 10.597944129000041,
+    "lightgbm": 18.24598915400003
+  },
+  "explainability": {
+    "permutation_rows": 6000,
+    "permutation_repeats": 3,
+    "validation_sample_mae": 3.3273795632363843,
+    "shap_rows": 64,
+    "shap_method": "model-agnostic permutation SHAP, 32 background rows, 4 permutations",
+    "shap_scale": "raw log-count margin; not departure-unit changes",
+    "shap_max_additivity_error": 0.003793752937797379,
+    "shap_additivity_tolerance": 0.01
+  },
+  "protocol": "Jan-Aug train, September validation selection exclusively, Jan-Sep refit, Oct-Nov retrospective holdout. Holdout previously inspected in earlier experiment; not a fresh final external test. Same cohort and rows as prior baseline. Weather 24h forecast, actual prior bike starts. No unseen other stations or later months evaluated."
+}

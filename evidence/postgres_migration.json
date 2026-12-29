@@ -1,0 +1,74 @@
+{
+  "postgres_version": "16.2",
+  "months": [
+    {
+      "month": "2026-01",
+      "station_hours": 573504,
+      "departures": 1814791
+    },
+    {
+      "month": "2026-02",
+      "station_hours": 452544,
+      "departures": 1218156
+    },
+    {
+      "month": "2026-03",
+      "station_hours": 744464,
+      "departures": 2943680
+    },
+    {
+      "month": "2026-04",
+      "station_hours": 810591,
+      "departures": 3858432
+    },
+    {
+      "month": "2026-05",
+      "station_hours": 901929,
+      "departures": 4691924
+    },
+    {
+      "month": "2026-06",
+      "station_hours": 947697,
+      "departures": 5380679
+    },
+    {
+      "month": "2026-07",
+      "station_hours": 963272,
+      "departures": 4989241
+    },
+    {
+      "month": "2026-08",
+      "station_hours": 980679,
+      "departures": 5241916
+    },
+    {
+      "month": "2026-09",
+      "station_hours": 915740,
+      "departures": 4979389
+    },
+    {
+      "month": "2026-10",
+      "station_hours": 950195,
+      "departures": 5085486
+    },
+    {
+      "month": "2026-11",
+      "station_hours": 831011,
+      "departures": 3727862
+    }
+  ],
+  "raw_records": 43961616,
+  "accepted": 43931556,
+  "station_hours": 9071626,
+  "stations": 2509,
+  "cohort_rows": 801600,
+  "weather_rows": 8040,
+  "subway_rows": 2519,
+  "holdout_predictions": 129500,
+  "daily_rows": 333,
+  "missing_record_dates": [
+    "2026-02-23"
+  ],
+  "unknown_cohort_hours": 200,
+  "elapsed_seconds": 12.101604302999988
+}

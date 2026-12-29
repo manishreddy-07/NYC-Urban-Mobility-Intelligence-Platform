@@ -1,0 +1,145 @@
+{
+  "passed": 22,
+  "tests": [
+    {
+      "test": "read-only database role",
+      "status": "passed",
+      "detail": [
+        "mobility_reader",
+        false,
+        true
+      ]
+    },
+    {
+      "test": "all PostgreSQL station-hour rows and totals",
+      "status": "passed",
+      "detail": [
+        9071626,
+        43931556
+      ]
+    },
+    {
+      "test": "11 monthly partitions",
+      "status": "passed",
+      "detail": 11
+    },
+    {
+      "test": "partition pruning and station-hour index",
+      "status": "passed",
+      "detail": "Bitmap Heap Scan on station_hour_2026_10 station_hour  (cost=4.59..55.01 rows=13 width=19)\n  Recheck Cond: ((station_id = '6140.05'::text) AND (hour_local >= '2026-10-01 00:00:00'::timestamp without time zone) AND (hour_local < '2026-10-02 00:00:00'::timestamp without time zone))\n  ->  Bitmap Index Scan on station_hour_2026_10_pkey  (cost=0.00..4.59 rows=13 width=0)\n        Index Cond: ((station_id = '6140.05'::text) AND (hour_local >= '2026-10-01 00:00:00'::timestamp without time zone) AND (hour_local < '2026-10-02 00:00:00'::timestamp without time zone))"
+    },
+    {
+      "test": "health",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "summary",
+      "status": "passed",
+      "detail": {
+        "months": 11,
+        "raw_records": 43961616,
+        "accepted_departures": 43931556,
+        "observed_station_hours": 9071626,
+        "first_month": "2026-01-01",
+        "last_month": "2026-11-01",
+        "stations": 2509,
+        "model_stations": 100
+      }
+    },
+    {
+      "test": "model station list",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "parameterized station search",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "daily totals",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "station-hour analytics",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "date request validation",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "weather archive analytics",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "subway DST day analytics",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "model metadata",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "10 replay predictions match stored backtest",
+      "status": "passed",
+      "detail": {
+        "max_absolute_difference": 0.0,
+        "median_local_testclient_ms": 15.934092500003771
+      }
+    },
+    {
+      "test": "caller-supplied forecast equals replay",
+      "status": "passed",
+      "detail": {
+        "station_id": "4395.07",
+        "target_utc": "2026-10-01T04:00:00+00:00",
+        "target_local": "2026-10-01T00:00:00-04:00",
+        "predicted_departures": 2.553088863090892,
+        "model": "hist_gradient_boosting",
+        "model_version": "2026-advanced-v1",
+        "horizon_hours": 1,
+        "mode": "caller-supplied history and weather forecast; not live data"
+      }
+    },
+    {
+      "test": "reject insufficient lag history",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "reject negative counts",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "reject naive timestamps",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "reject unknown model station",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "reject DST-ambiguous history",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "test": "OpenAPI spec",
+      "status": "passed",
+      "detail": null
+    }
+  ],
+  "elapsed_seconds": 0.7035011680000025,
+  "test_method": "FastAPI in-process HTTP TestClient with actual PostgreSQL 16.2 and real trained model; not a public load test."
+}

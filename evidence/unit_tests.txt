@@ -1,0 +1,18 @@
+test_all_estimators_predict_nonnegative (test_advanced.Advanced.test_all_estimators_predict_nonnegative) ... ok
+test_input_adapter (test_advanced.Advanced.test_input_adapter) ... ok
+test_forecast_input_rejects_extra_fields (test_api.ServiceFeatures.test_forecast_input_rejects_extra_fields) ... ok
+test_forecast_input_rejects_missing_offset (test_api.ServiceFeatures.test_forecast_input_rejects_missing_offset) ... ok
+test_inference_parity_across_spring_dst (test_api.ServiceFeatures.test_inference_parity_across_spring_dst) ... ok
+test_fall_back_is_unknown (test_extended.Extended.test_fall_back_is_unknown) ... ok
+test_fast_equivalence (test_extended.Extended.test_fast_equivalence) ... ok
+test_lag_and_utc_alignment (test_external.ExternalTest.test_lag_and_utc_alignment) ... ok
+test_lags_only_use_past_and_isolate_stations (test_forecast.ForecastTests.test_lags_only_use_past_and_isolate_stations) ... ok
+test_metrics (test_forecast.ForecastTests.test_metrics) ... ok
+test_invalid_schema_leaves_no_output (test_ingest.PipelineTest.test_invalid_schema_leaves_no_output) ... ok
+test_multi_csv_zip_and_validation (test_ingest.PipelineTest.test_multi_csv_zip_and_validation) ... ok
+test_spring_forward_elapsed_hours (test_q1.DSTTest.test_spring_forward_elapsed_hours) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.162s
+
+OK

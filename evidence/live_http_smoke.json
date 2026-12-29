@@ -1,0 +1,19 @@
+{
+  "health": {
+    "status": "ok",
+    "database": "postgresql",
+    "model_loaded": true
+  },
+  "summary": {
+    "months": 11,
+    "raw_records": 43961616,
+    "accepted_departures": 43931556,
+    "observed_station_hours": 9071626,
+    "first_month": "2026-01-01",
+    "last_month": "2026-11-01",
+    "stations": 2509,
+    "model_stations": 100
+  },
+  "summary_request_ms": 8.28371000000061,
+  "method": "real localhost HTTP request to Uvicorn, not a public or load test"
+}

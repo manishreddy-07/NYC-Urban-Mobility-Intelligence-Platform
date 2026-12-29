@@ -1,0 +1,8 @@
+{
+  "family": "hist_gradient_boosting",
+  "config": {
+    "max_iter": 260,
+    "max_leaf_nodes": 127,
+    "learning_rate": 0.06
+  }
+}
